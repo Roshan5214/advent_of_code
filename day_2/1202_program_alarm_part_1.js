@@ -39,7 +39,12 @@ const interpret = (program) => {
 };
 
 const main = () => {
-    console.log(interpret(program));
+    const memory = [...program];
+    memory[1] = 12;
+    memory[2] = 2;
+    console.log(interpret(memory));
 };
 
-main();
+// main();
+
+module.exports = { interpret };
