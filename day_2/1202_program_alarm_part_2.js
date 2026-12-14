@@ -1,45 +1,19 @@
 const { program } = require("./1202_program");
+const { interpret } = require("./1202_program_alarm_part_1");
 
-const add = (machine) => {
-    const { memory, ip } = machine;
-    const [cell1, cell2, resultCell] = memory.slice(ip + 1, ip + 4);
-
-    memory[resultCell] = memory[cell1] + memory[cell2];
-
-    return { memory, ip: ip + 4 };
-};
-
-const multiply = (machine) => {
-    const { memory, ip } = machine;
-    const [cell1, cell2, resultCell] = memory.slice(ip + 1, ip + 4);
-
-    memory[resultCell] = memory[cell1] * memory[cell2];
-
-    return { memory, ip: ip + 4 };
-};
-
-const halt = (machine) => {
-    return { ...machine, isHalted: true };
-};
-
-const execute = (machine) => {
-    const instructions = { 1: add, 2: multiply, 99: halt };
-
-    return instructions[machine.memory[machine.ip]](machine);
-};
-
-const interpret = (program) => {
-    let machine = { memory: program, ip: 0, isHalted: false };
-
-    while (!machine.isHalted) {
-        machine = execute(machine);
+const findNounAndVerb = (program) => {
+    for (let noun = 0; noun < 100; noun++) {
+        for (let verb = 0; verb < 100; verb++) {
+            const memory = [...program];
+            memory[1] = noun;
+            memory[2] = verb;
+            if (interpret(memory)[0] === 19690720) {
+                return 100 * noun + verb;
+            }
+        }
     }
 
-    return machine.memory;
+    return 0;
 };
 
-const main = () => {
-    console.log(interpret(program));
-};
-
-main();
+console.log(findNounAndVerb(program));
